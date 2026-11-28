@@ -446,6 +446,10 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbwwb1vlsU5hjanQqkNKtj7j
 /* ===== ДАННЫЕ КЛИНИКИ (меняются здесь) ===== */
 // Дни недели: 0 = воскресенье, 1 = понедельник ... 6 = суббота. Часы: [начало, конец].
 const CLINIC_HOURS = {1:[9,20],2:[9,20],3:[9,20],4:[9,20],5:[9,20],6:[9,15],0:null};
+// Время клиники: Казань = московское время (UTC+3). Статус «открыто/закрыто» и свободные слоты
+// считаются по нему, где бы ни находился посетитель.
+const CLINIC_UTC_OFFSET = 3;
+function clinicNow() { const d = new Date(); return new Date(d.getTime() + (CLINIC_UTC_OFFSET * 60 + d.getTimezoneOffset()) * 60000); }
 
 const DOCTORS = [
   {id:'smirnova', name:'Смирнова Елена Викторовна', spec:'Стоматолог-терапевт', exp:'Стаж 14 лет', color:'#0e8a94',
@@ -532,7 +536,7 @@ $('doctorsList').innerHTML = DOCTORS.map(d => `
 
 /* ===== РЕЖИМ РАБОТЫ ===== */
 function renderHours(){
-  const now = new Date(), today = now.getDay();
+  const now = clinicNow(), today = now.getDay();
   $('hoursTable').innerHTML = [1,2,3,4,5,6,0].map(d => {
     const h = CLINIC_HOURS[d];
     return `<tr class="${d === today ? 'today' : ''}"><td>${DAY_FULL[d]}</td><td class="${h ? '' : 'off'}">${h ? fmtH(h[0]) + ' – ' + fmtH(h[1]) : 'выходной'}</td></tr>`;
@@ -574,7 +578,7 @@ function fillDoctors(){
 function slotsFor(doc, date){
   const h = doc.schedule[date.getDay()];
   if (!h) return [];
-  const now = new Date(), isToday = isoDate(date) === isoDate(now);
+  const now = clinicNow(), isToday = isoDate(date) === isoDate(now);
   const nowMin = now.getHours() * 60 + now.getMinutes();
   const res = [];
   for (let m = h[0] * 60; m < h[1] * 60; m += 30) {
@@ -589,7 +593,7 @@ function slotsFor(doc, date){
 function renderDays(){
   const doc = doctorById(state.doctor);
   if (!doc) { $('days').innerHTML = '<div class="hint" style="width:100%">Сначала выберите услугу и врача в шаге 1</div>'; return; }
-  const today = new Date(); today.setHours(0,0,0,0);
+  const today = clinicNow(); today.setHours(0,0,0,0);
   let html = '';
   for (let i = 0; i < 21; i++) {
     const d = new Date(today); d.setDate(today.getDate() + i);
@@ -629,7 +633,7 @@ function renderSummary(){
 function renderAll(){ renderDays(); renderSlots(); renderSummary(); renderMyBookings(); }
 
 function renderMyBookings(){
-  const mine = bookings.filter(b => b.date >= isoDate(new Date()));
+  const mine = bookings.filter(b => b.date >= isoDate(clinicNow()));
   $('myBookings').style.display = mine.length ? 'block' : 'none';
   $('myList').innerHTML = mine.map(b => `<li><span><b>${dateText(b.date)}, ${b.time}</b><br>${doctorById(b.doctor).name}</span>${API_URL ? '' : `<button data-cancel="${b.key}">Отменить</button>`}</li>`).join('')
     + (API_URL ? '<li style="color:var(--muted)">Чтобы отменить или перенести запись, позвоните нам.</li>' : '');
