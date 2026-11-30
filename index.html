@@ -331,7 +331,25 @@ const CASES = [
     result: "Пациент записывается за 1 минуту в любое время суток, администратор не тратит время на звонки.",
     visual: "site",
     image: "img/stomatologiya.png",
+    barLabel: "Демо-сайт стоматологии",
     url: "stomatologiya/",
+    urlLabel: "Открыть сайт"
+  },
+  {
+    title: "Сайт автосервиса с калькулятором и записью",
+    tags: ["Сайт", "Калькулятор", "Онлайн-запись"],
+    task: "Автосервису нужен яркий современный сайт: клиент сам видит цены под свою машину и записывается без звонка.",
+    done: [
+      "Стильный дизайн в технологичном неоновом стиле",
+      "9 услуг с ценами, пересчёт под класс авто: легковой, кроссовер, внедорожник",
+      "Калькулятор: отмечаешь услуги и сразу видишь сумму",
+      "Онлайн-запись: авто, дата, свободное время, статус «открыто/закрыто»"
+    ],
+    result: "Клиент заранее знает примерную стоимость и записывается за минуту. Меньше звонков с вопросом «сколько стоит?».",
+    visual: "site",
+    image: "img/avtoservis.png",
+    barLabel: "Демо-сайт автосервиса",
+    url: "avtoservis/",
     urlLabel: "Открыть сайт"
   },
   {
@@ -378,7 +396,7 @@ if (TELEGRAM) document.getElementById("tgText").textContent = "@" + TELEGRAM;
 function visualHTML(c) {
   if (c.visual === "site") return `
     <div class="browser">
-      <div class="bar"><i></i><i></i><i></i><span>Демо-сайт стоматологии</span></div>
+      <div class="bar"><i></i><i></i><i></i><span>${c.barLabel || c.title}</span></div>
       <div class="frame-box"><img src="${c.image}" alt="${c.title}" loading="lazy"></div>
     </div>`;
   if (c.visual === "chat") return `

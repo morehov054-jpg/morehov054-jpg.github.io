@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автосервис «КОНТУР» — Екатеринбург</title>
+<meta name="description" content="Автосервис «КОНТУР» в Екатеринбурге: диагностика, ТО, ходовая, шиномонтаж, ремонт двигателя. Цены, онлайн-запись.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== ЦВЕТА САЙТА ===== */
+  :root{
+    --bg:#04070a; --bg2:#070c11; --panel:#0a1219; --panel2:#0d1821;
+    --line:rgba(56,214,255,.16); --line2:rgba(56,214,255,.32);
+    --cyan:#38d6ff; --cyan2:#7fe8ff; --glow:0 0 18px rgba(56,214,255,.55);
+    --text:#e6f6ff; --muted:#86a3b3; --ok:#3ef0a0; --bad:#ff5d6c;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,'Segoe UI',Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+  /* сетка «чертежа» на фоне */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;opacity:.25;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 80%)}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  section{padding:88px 0}
+  h1,h2,h3,.f-tech{font-family:'Unbounded','Manrope',sans-serif;letter-spacing:-.01em}
+  h2{font-size:clamp(26px,3.6vw,38px);font-weight:700;margin-bottom:12px}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+  .kicker::before{content:"";width:28px;height:1px;background:var(--cyan);box-shadow:var(--glow)}
+  .lead{color:var(--muted);font-size:17px;max-width:620px}
+  .glow{color:var(--cyan);text-shadow:var(--glow)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;border:1px solid var(--cyan);transition:.2s;letter-spacing:.02em}
+  .btn-main{background:var(--cyan);color:#021018;box-shadow:0 0 24px rgba(56,214,255,.45)}
+  .btn-main:hover{background:var(--cyan2);box-shadow:0 0 34px rgba(56,214,255,.7)}
+  .btn-line{background:transparent;color:var(--cyan)}
+  .btn-line:hover{background:rgba(56,214,255,.1);box-shadow:var(--glow)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+
+  /* уголки «прицела» как на HUD-экране */
+  .hud{position:relative;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r)}
+  .hud::before,.hud::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--cyan);opacity:.8;pointer-events:none}
+  .hud::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-top-left-radius:var(--r)}
+  .hud::after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-bottom-right-radius:var(--r)}
+
+  /* ===== ШАПКА ===== */
+  .demo-bar{background:#02161f;color:var(--cyan2);font-size:12.5px;text-align:center;padding:6px 12px;border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:40;background:rgba(4,7,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+  .logo{display:flex;align-items:center;gap:12px;cursor:pointer}
+  .logo-mark{width:40px;height:40px;border:1.5px solid var(--cyan);border-radius:10px;display:grid;place-items:center;box-shadow:var(--glow),inset 0 0 12px rgba(56,214,255,.25)}
+  .logo b{font-family:'Unbounded',sans-serif;font-size:17px;letter-spacing:.12em;display:block;line-height:1.1}
+  .logo small{color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .menu{display:flex;gap:26px;font-weight:600;font-size:15px;color:var(--muted)}
+  .menu a{cursor:pointer;transition:.2s}
+  .menu a:hover{color:var(--cyan)}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .phone-top{text-align:right;font-weight:700}
+  .phone-top small{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-weight:500;color:var(--muted);font-size:12px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--bad);display:inline-block}
+  .dot.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+  .nav .btn{padding:11px 20px}
+  .burger{display:none;background:none;border:1px solid var(--line2);color:var(--cyan);border-radius:10px;width:42px;height:42px;font-size:20px;cursor:pointer}
+
+  /* ===== ГЛАВНЫЙ ЭКРАН ===== */
+  .hero{position:relative;padding:0;min-height:min(calc(100vh - 104px),780px);display:flex;align-items:center;overflow:hidden}
+  .hero-img{position:absolute;top:0;bottom:0;right:0;width:58%;background:url("img/hero.jpg") center 62%/cover no-repeat}
+  .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(4,7,10,.55) 30%,rgba(4,7,10,0) 60%),linear-gradient(0deg,var(--bg) 0%,transparent 25%)}
+  .scan{position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(180deg,transparent,rgba(56,214,255,.12),transparent);animation:scan 6s linear infinite}
+  @keyframes scan{to{top:110%}}
+  .hero .wrap{position:relative;z-index:2;width:100%;padding-top:60px;padding-bottom:60px}
+  .hero-text{max-width:600px}
+  .status{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);background:rgba(10,18,25,.7);padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600;margin-bottom:24px}
+  .hero h1{font-size:clamp(34px,5.6vw,64px);font-weight:800;line-height:1.05;margin-bottom:22px;text-transform:uppercase}
+  .hero .lead{margin-bottom:32px;font-size:18px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+  .hero-stats b{font-family:'Unbounded',sans-serif;font-size:28px;color:var(--cyan);text-shadow:var(--glow);display:block}
+  .hero-stats span{color:var(--muted);font-size:13px}
+  .hud-tag{position:absolute;z-index:2;font-size:11px;letter-spacing:.15em;color:var(--cyan2);border:1px solid var(--line2);background:rgba(4,7,10,.6);padding:6px 10px;border-radius:6px;text-transform:uppercase}
+  .hud-tag i{display:inline-block;width:6px;height:6px;background:var(--cyan);border-radius:50%;margin-right:8px;box-shadow:var(--glow);animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.2}}
+  .t1{right:6%;top:22%}.t2{right:30%;bottom:26%}.t3{right:8%;bottom:14%}
+
+  /* ===== ПРЕИМУЩЕСТВА ===== */
+  .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .feat{padding:24px}
+  .feat .ic{font-size:26px;margin-bottom:12px;filter:drop-shadow(0 0 8px rgba(56,214,255,.6))}
+  .feat h3{font-size:15px;margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:14px}
+
+  /* ===== УСЛУГИ ===== */
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+  .seg{display:inline-flex;border:1px solid var(--line2);border-radius:12px;padding:4px;background:var(--panel)}
+  .seg button{background:none;border:0;color:var(--muted);padding:10px 16px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+  .seg button.active{background:var(--cyan);color:#021018;box-shadow:var(--glow)}
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .svc{padding:24px;display:flex;flex-direction:column;cursor:pointer;transition:.2s}
+  .svc:hover{border-color:var(--line2);transform:translateY(-3px)}
+  .svc.picked{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 26px rgba(56,214,255,.25)}
+  .svc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+  .svc .ic{width:46px;height:46px;border:1px solid var(--line2);border-radius:12px;display:grid;place-items:center;font-size:22px}
+  .check{width:26px;height:26px;border:1.5px solid var(--line2);border-radius:8px;display:grid;place-items:center;color:transparent;font-weight:800;transition:.2s;flex-shrink:0}
+  .svc.picked .check{background:var(--cyan);border-color:var(--cyan);color:#021018}
+  .svc h3{font-size:16px;margin-bottom:6px}
+  .svc p{color:var(--muted);font-size:14px;flex:1}
+  .svc-bottom{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line2)}
+  .price{font-family:'Unbounded',sans-serif;font-size:19px;color:var(--cyan)}
+  .time{font-size:13px;color:var(--muted)}
+  .note{color:var(--muted);font-size:13px;margin-top:18px}
+
+  /* Калькулятор (плавающая панель) */
+  .calc{position:sticky;bottom:16px;z-index:30;margin-top:26px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:rgba(10,18,25,.92);backdrop-filter:blur(10px)}
+  .calc-sum b{font-family:'Unbounded',sans-serif;font-size:24px;color:var(--cyan);text-shadow:var(--glow)}
+  .calc-sum small{display:block;color:var(--muted);font-size:13px}
+
+  /* ===== ЗАПИСЬ ===== */
+  .book-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;align-items:start}
+  .book-grid > *{min-width:0}
+  .form{padding:28px}
+  .step-t{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan2);margin:22px 0 12px}
+  .step-t:first-child{margin-top:0}
+  .step-t span{width:26px;height:26px;border:1px solid var(--cyan);border-radius:7px;display:grid;place-items:center;font-size:12px;color:var(--cyan)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label.f{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  input.in,select.in,textarea.in{width:100%;background:var(--bg);border:1px solid var(--line2);color:var(--text);border-radius:10px;padding:13px 14px;font-size:15px;font-family:inherit;outline:none;transition:.2s}
+  input.in:focus,select.in:focus,textarea.in:focus{border-color:var(--cyan);box-shadow:var(--glow)}
+  .in.err{border-color:var(--bad)}
+  .picked-list{display:flex;flex-wrap:wrap;gap:8px;min-height:20px}
+  .chip{font-size:13px;border:1px solid var(--line2);border-radius:99px;padding:6px 12px;color:var(--cyan2);display:inline-flex;gap:8px;align-items:center}
+  .chip button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:14px}
+  .hint{color:var(--muted);font-size:14px}
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .day{flex:0 0 auto;width:66px;padding:10px 0;text-align:center;border:1px solid var(--line2);background:var(--bg);color:var(--text);border-radius:12px;cursor:pointer;transition:.2s}
+  .day small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase}
+  .day b{font-family:'Unbounded',sans-serif;font-size:18px}
+  .day.active{border-color:var(--cyan);background:rgba(56,214,255,.12);box-shadow:var(--glow)}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+  .slot{padding:10px 0;border:1px solid var(--line2);background:var(--bg);color:var(--text);border-radius:10px;cursor:pointer;font-weight:700;transition:.2s}
+  .slot:hover:not(:disabled){border-color:var(--cyan)}
+  .slot.active{background:var(--cyan);color:#021018;border-color:var(--cyan);box-shadow:var(--glow)}
+  .slot:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+  .agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:18px 0}
+  .agree input{margin-top:3px;accent-color:var(--cyan)}
+  .summary{padding:24px;position:sticky;top:96px}
+  .summary h3{font-size:16px;margin-bottom:16px}
+  .sum-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .sum-row span{color:var(--muted)}
+  .sum-row b{text-align:right}
+  .sum-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+  .sum-total b{font-family:'Unbounded',sans-serif;font-size:22px;color:var(--cyan)}
+  .my{margin-top:20px}
+  .my li{list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px;padding:10px 0;border-top:1px solid var(--line)}
+  .my li button{background:none;border:1px solid var(--line2);color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:12px}
+
+  /* ===== РЕЖИМ РАБОТЫ И КОНТАКТЫ ===== */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .hours{padding:28px}
+  .hours table{width:100%;border-collapse:collapse;margin-top:8px}
+  .hours td{padding:13px 4px;border-bottom:1px solid var(--line);font-size:15px}
+  .hours td:last-child{text-align:right;font-weight:700}
+  .hours tr.today td{color:var(--cyan);text-shadow:var(--glow)}
+  .hours tr.today td:first-child::after{content:"  · сегодня";font-size:12px;color:var(--muted);text-shadow:none}
+  .off{color:var(--bad)}
+  .contacts{padding:28px;display:flex;flex-direction:column;gap:16px}
+  .c-item{display:flex;gap:14px;align-items:flex-start}
+  .c-item .ic{width:42px;height:42px;flex-shrink:0;border:1px solid var(--line2);border-radius:11px;display:grid;place-items:center;font-size:18px}
+  .c-item small{display:block;color:var(--muted);font-size:13px}
+  .c-item b{font-size:17px}
+  .map{margin-top:auto;height:170px;border:1px solid var(--line2);border-radius:12px;position:relative;overflow:hidden;
+    background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 28px,var(--bg)}
+  .map::before{content:"";position:absolute;left:-10%;right:-10%;top:55%;height:14px;background:rgba(56,214,255,.12);transform:rotate(-8deg)}
+  .map::after{content:"";position:absolute;left:38%;top:-10%;bottom:-10%;width:10px;background:rgba(56,214,255,.1);transform:rotate(14deg)}
+  .pin{position:absolute;left:46%;top:42%;z-index:2;transform:translate(-50%,-100%);text-align:center;font-size:12px;font-weight:700;color:var(--cyan2)}
+  .pin i{display:block;width:18px;height:18px;margin:6px auto 0;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 6px rgba(56,214,255,.2),var(--glow);animation:blink 1.6s infinite}
+
+  footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* Окно «Вы записаны» */
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+  .modal.open{display:flex}
+  .modal-box{max-width:440px;width:100%;padding:30px;text-align:center}
+  .modal-ok{width:64px;height:64px;margin:0 auto 16px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;font-size:28px;color:var(--cyan);box-shadow:var(--glow)}
+  .modal-box h3{font-size:20px;margin-bottom:8px}
+  .modal-box .sum-row{text-align:left}
+
+  /* ===== ПЛАНШЕТЫ И ТЕЛЕФОНЫ ===== */
+  @media (max-width:1020px){
+    .feats{grid-template-columns:1fr 1fr}
+    .services{grid-template-columns:1fr 1fr}
+    .book-grid,.two{grid-template-columns:minmax(0,1fr)}
+    .summary{position:static}
+    .phone-top{display:none}
+  }
+  @media (max-width:760px){
+    section{padding:64px 0}
+    .wrap{padding:0 16px}
+    .menu{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}
+    .menu.open{display:flex}
+    .menu a{padding:16px 20px;border-top:1px solid var(--line)}
+    .burger{display:block}
+    .nav .btn{display:none}
+    .hero{min-height:auto}
+    .hero-img{width:100%;opacity:.55;background-position:30% 70%}
+    .hero-img::after{background:linear-gradient(0deg,var(--bg) 5%,rgba(4,7,10,.65) 50%,rgba(4,7,10,.85) 100%)}
+    .hud-tag{display:none}
+    .hero .wrap{padding-top:48px;padding-bottom:56px}
+    .hero-stats{gap:22px}
+    .hero-stats b{font-size:22px}
+    .feats,.services{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr}
+    .form,.summary,.hours,.contacts{padding:20px}
+    .seg{width:100%}
+    .seg button{flex:1;padding:10px 6px;font-size:13px}
+    .calc .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Демонстрационный сайт. Автосервис, адрес и телефоны вымышлены.</div>
+
+<header id="top">
+  <div class="wrap nav">
+    <div class="logo" data-go="hero">
+      <div class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38d6ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4a1 1 0 0 1-1 1h-1a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H4a1 1 0 0 1-1-1z"/><path d="M3 13h18"/></svg>
+      </div>
+      <div><b>КОНТУР</b><small>автосервис</small></div>
+    </div>
+    <nav class="menu" id="menu">
+      <a data-go="services">Услуги и цены</a>
+      <a data-go="booking">Запись</a>
+      <a data-go="hours">Режим работы</a>
+      <a data-go="contacts">Контакты</a>
+    </nav>
+    <div class="nav-right">
+      <div class="phone-top">
+        <a class="tel1"></a>
+        <small><span class="dot" id="dotTop"></span><span id="statusTop">…</span></small>
+      </div>
+      <a class="btn btn-main" data-go="booking">Записаться</a>
+      <button class="burger" id="burger" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== ГЛАВНЫЙ ЭКРАН ===== -->
+<section class="hero" id="hero">
+  <div class="hero-img" aria-hidden="true"><div class="scan"></div></div>
+  <div class="hud-tag t1"><i></i>Диагностика 100%</div>
+  <div class="hud-tag t2"><i></i>Ходовая · OK</div>
+  <div class="hud-tag t3"><i></i>Электрика · OK</div>
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="status"><span class="dot" id="dotHero"></span><span id="statusHero">…</span></div>
+      <h1>Видим машину <span class="glow">насквозь</span></h1>
+      <p class="lead">Компьютерная диагностика, ТО и ремонт любой сложности в Екатеринбурге. Называем точную цену до начала работ и даём гарантию.</p>
+      <div class="hero-btns">
+        <a class="btn btn-main" data-go="booking">Записаться онлайн</a>
+        <a class="btn btn-line" data-go="services">Рассчитать стоимость</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>12</b><span>лет на рынке</span></div>
+        <div><b>6</b><span>подъёмников</span></div>
+        <div><b>1 год</b><span>гарантии на работы</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПРЕИМУЩЕСТВА ===== -->
+<section style="padding-top:20px">
+  <div class="wrap feats">
+    <div class="feat hud"><div class="ic">🧠</div><h3>Точная диагностика</h3><p>Дилерские сканеры. Находим причину, а не меняем всё подряд.</p></div>
+    <div class="feat hud"><div class="ic">📋</div><h3>Цена до ремонта</h3><p>Согласуем смету заранее. Никаких сюрпризов в чеке.</p></div>
+    <div class="feat hud"><div class="ic">📷</div><h3>Фото и видео</h3><p>Присылаем фото старых деталей и процесса работы в мессенджер.</p></div>
+    <div class="feat hud"><div class="ic">🛡️</div><h3>Гарантия 1 год</h3><p>На все работы и запчасти, купленные у нас.</p></div>
+  </div>
+</section>
+
+<!-- ===== УСЛУГИ И ЦЕНЫ ===== -->
+<section id="services" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Услуги и цены</div>
+        <h2>Что делаем и сколько стоит</h2>
+        <p class="lead">Выберите класс автомобиля и отметьте нужные услуги: стоимость посчитается сама.</p>
+      </div>
+      <div class="seg" id="classSeg"></div>
+    </div>
+    <div class="services" id="services-list"></div>
+    <p class="note">* Цены указаны за работу, без учёта запчастей. Точную стоимость назовём после осмотра.</p>
+    <div class="calc hud" id="calc">
+      <div class="calc-sum"><small id="calcCount">Ничего не выбрано</small><b id="calcTotal">0 ₽</b></div>
+      <button class="btn btn-main" id="calcBook">Записаться с этими услугами →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ЗАПИСЬ ===== -->
+<section id="booking">
+  <div class="wrap">
+    <div class="kicker">Онлайн-запись</div>
+    <h2>Запишитесь на удобное время</h2>
+    <p class="lead" style="margin-bottom:34px">Займёт меньше минуты. Мастер перезвонит, чтобы подтвердить запись.</p>
+    <div class="book-grid">
+      <form class="form hud" id="bookForm" novalidate>
+        <div class="step-t"><span>1</span>Услуги</div>
+        <div class="picked-list" id="pickedList"></div>
+
+        <div class="step-t"><span>2</span>Автомобиль</div>
+        <div class="row">
+          <div><label class="f" for="car">Марка и модель</label><input class="in" id="car" placeholder="Например, Kia Rio" autocomplete="off"></div>
+          <div><label class="f" for="carYear">Год выпуска</label><input class="in" id="carYear" inputmode="numeric" maxlength="4" placeholder="2018"></div>
+        </div>
+
+        <div class="step-t"><span>3</span>Дата</div>
+        <div class="days" id="days"></div>
+
+        <div class="step-t"><span>4</span>Время</div>
+        <div class="slots" id="slots"></div>
+
+        <div class="step-t"><span>5</span>Контакты</div>
+        <div class="row">
+          <div><label class="f" for="name">Ваше имя</label><input class="in" id="name" placeholder="Иван" autocomplete="name"></div>
+          <div><label class="f" for="phone">Телефон</label><input class="in" id="phone" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel"></div>
+        </div>
+        <div style="margin-top:12px"><label class="f" for="comment">Комментарий (необязательно)</label><textarea class="in" id="comment" rows="2" placeholder="Что беспокоит: стук, ошибка на панели, запах…"></textarea></div>
+
+        <label class="agree"><input type="checkbox" id="agree">Согласен на обработку персональных данных</label>
+        <button class="btn btn-main" style="width:100%" type="submit" id="submitBtn">Записаться</button>
+      </form>
+
+      <aside class="summary hud">
+        <h3>Ваша запись</h3>
+        <div class="sum-row"><span>Класс авто</span><b id="sClass">—</b></div>
+        <div class="sum-row"><span>Услуги</span><b id="sSvc">—</b></div>
+        <div class="sum-row"><span>Дата</span><b id="sDate">—</b></div>
+        <div class="sum-row"><span>Время</span><b id="sTime">—</b></div>
+        <div class="sum-total"><span>Ориентировочно</span><b id="sTotal">0 ₽</b></div>
+        <div class="my" id="myBox" hidden>
+          <h3 style="font-size:14px;margin-bottom:6px">Мои записи</h3>
+          <ul id="myList"></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== РЕЖИМ РАБОТЫ И КОНТАКТЫ ===== -->
+<section id="hours" style="padding-top:20px">
+  <div class="wrap">
+    <div class="kicker">Режим работы и контакты</div>
+    <h2>Когда и где нас найти</h2>
+    <div class="two" style="margin-top:30px">
+      <div class="hours hud">
+        <h3 style="font-size:16px">Режим работы</h3>
+        <table id="hoursTable"></table>
+        <p class="note">Эвакуатор и выездная помощь: круглосуточно.</p>
+      </div>
+      <div class="contacts hud" id="contacts">
+        <div class="c-item"><div class="ic">📍</div><div><small>Адрес</small><b id="addr"></b></div></div>
+        <div class="c-item"><div class="ic">📞</div><div><small>Запись и консультация</small><b><a class="tel1"></a></b></div></div>
+        <div class="c-item"><div class="ic">🚨</div><div><small>Эвакуатор 24/7</small><b><a class="tel2"></a></b></div></div>
+        <div class="c-item"><div class="ic">💬</div><div><small>Telegram и WhatsApp</small><b><a class="tel1"></a></b></div></div>
+        <div class="map"><div class="pin">КОНТУР<i></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Автосервис «КОНТУР», Екатеринбург</span>
+    <span>Демонстрационный сайт</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-box hud">
+    <div class="modal-ok">✓</div>
+    <h3>Вы записаны!</h3>
+    <p class="hint" id="mText" style="margin-bottom:14px"></p>
+    <div id="mRows"></div>
+    <button class="btn btn-main" id="mClose" style="width:100%;margin-top:20px">Хорошо</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   ДАННЫЕ АВТОСЕРВИСА: всё, что меняется, лежит здесь
+   ========================================================= */
+const CITY = "Екатеринбург";
+const ADDRESS = "г. Екатеринбург, ул. Механическая, 12";      // вымышленный адрес
+const PHONE_1 = "+7 (343) 000-00-01";                           // запись (вымышленный)
+const PHONE_2 = "+7 (343) 000-00-02";                           // эвакуатор (вымышленный)
+const CITY_UTC_OFFSET = 5;   // Екатеринбург = UTC+5. Время на сайте считается по городу сервиса.
+
+// Режим работы: 0 = воскресенье, 1 = понедельник ... 6 = суббота. [открытие, закрытие]
+const HOURS = {1:[9,21],2:[9,21],3:[9,21],4:[9,21],5:[9,21],6:[9,21],0:[10,18]};
+
+// Классы авто и наценка
+const CLASSES = [
+  {id:"car",  name:"Легковой",   k:1},
+  {id:"suv",  name:"Кроссовер",  k:1.2},
+  {id:"jeep", name:"Внедорожник",k:1.4}
+];
+
+// Услуги: цена за работу для легкового авто (для других классов умножается на наценку)
+const SERVICES = [
+  {id:"diag",   ic:"🖥️", name:"Компьютерная диагностика", desc:"Считываем ошибки всех блоков, проверяем датчики и живые параметры.", price:1500, time:"40 мин"},
+  {id:"to",     ic:"🛢️", name:"Замена масла и фильтра",   desc:"Моторное масло и масляный фильтр. Сброс сервисного интервала.",    price:1200, time:"30 мин"},
+  {id:"tires",  ic:"🛞", name:"Шиномонтаж (комплект)",     desc:"Снятие, монтаж, балансировка четырёх колёс.",                       price:2400, time:"1 ч"},
+  {id:"brakes", ic:"🛑", name:"Тормозная система",          desc:"Замена колодок на оси, проверка дисков и тормозной жидкости.",       price:1800, time:"1 ч"},
+  {id:"susp",   ic:"🔩", name:"Ходовая и подвеска",         desc:"Диагностика на подъёмнике, замена стоек, рычагов, сайлентблоков.",   price:2500, time:"от 1,5 ч"},
+  {id:"align",  ic:"📐", name:"Развал-схождение",           desc:"3D-стенд, распечатка параметров до и после регулировки.",            price:2200, time:"1 ч"},
+  {id:"engine", ic:"⚙️", name:"Ремонт двигателя",           desc:"От замены ремня ГРМ до капитального ремонта. Смета до начала работ.", price:15000, time:"от 1 дня"},
+  {id:"elec",   ic:"⚡", name:"Автоэлектрика",              desc:"Поиск утечек тока, ремонт проводки, генератора и стартера.",         price:1500, time:"от 1 ч"},
+  {id:"ac",     ic:"❄️", name:"Заправка кондиционера",      desc:"Проверка на утечки, вакуумирование, заправка фреоном и маслом.",     price:2500, time:"1 ч"}
+];
+
+/* =========================================================
+   Дальше служебный код
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const DAY_SHORT = ["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+const DAY_FULL  = ["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+const MONTHS = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const fmtH = h => String(h).padStart(2,"0") + ":00";
+const rub = n => (Math.round(n / 50) * 50).toLocaleString("ru-RU") + " ₽";   // округление до 50 ₽
+const isoDate = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+// Текущее время в городе сервиса (а не на компьютере посетителя)
+function cityNow(){ const d = new Date(); return new Date(d.getTime() + (CITY_UTC_OFFSET*60 + d.getTimezoneOffset())*60000); }
+
+const state = { cls:"car", picked:new Set(), date:null, time:null };
+const store = { get(){ try { return JSON.parse(localStorage.getItem("kontur_bookings") || "[]"); } catch(e){ return []; } },
+                set(v){ try { localStorage.setItem("kontur_bookings", JSON.stringify(v)); } catch(e){} } };
+
+// Контакты
+document.querySelectorAll(".tel1").forEach(a => { a.textContent = PHONE_1; a.href = "tel:" + PHONE_1.replace(/[^\d+]/g,""); });
+document.querySelectorAll(".tel2").forEach(a => { a.textContent = PHONE_2; a.href = "tel:" + PHONE_2.replace(/[^\d+]/g,""); });
+$("addr").textContent = ADDRESS;
+$("year").textContent = cityNow().getFullYear();
+
+// Статус «открыто / закрыто»
+function renderStatus(){
+  const now = cityNow(), d = now.getDay(), h = HOURS[d], cur = now.getHours() + now.getMinutes()/60;
+  let open = false, text;
+  if (h && cur >= h[0] && cur < h[1]) { open = true; text = "Открыто до " + fmtH(h[1]); }
+  else {
+    for (let i = 0; i < 8; i++) {
+      const dd = (d + i) % 7, hh = HOURS[dd]; if (!hh) continue;
+      if (i === 0 && cur < hh[0]) { text = "Закрыто, откроемся сегодня в " + fmtH(hh[0]); break; }
+      if (i > 0) { text = "Закрыто, откроемся " + (i === 1 ? "завтра" : DAY_FULL[dd].toLowerCase()) + " в " + fmtH(hh[0]); break; }
+    }
+  }
+  ["dotTop","dotHero"].forEach(id => $(id).classList.toggle("on", open));
+  $("statusTop").textContent = open ? "Сейчас открыто" : "Сейчас закрыто";
+  $("statusHero").textContent = text + " · " + CITY;
+}
+
+// Таблица режима работы
+function renderHours(){
+  const today = cityNow().getDay();
+  $("hoursTable").innerHTML = [1,2,3,4,5,6,0].map(d => {
+    const h = HOURS[d];
+    return `<tr class="${d === today ? "today" : ""}"><td>${DAY_FULL[d]}</td><td>${h ? fmtH(h[0]) + " – " + fmtH(h[1]) : '<span class="off">выходной</span>'}</td></tr>`;
+  }).join("");
+}
+
+// Классы авто
+function renderClasses(){
+  $("classSeg").innerHTML = CLASSES.map(c => `<button type="button" data-cls="${c.id}" class="${state.cls === c.id ? "active" : ""}">${c.name}</button>`).join("");
+}
+$("classSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.cls = b.dataset.cls; renderAll(); });
+const k = () => CLASSES.find(c => c.id === state.cls).k;
+
+// Услуги
+function renderServices(){
+  $("services-list").innerHTML = SERVICES.map(s => `
+    <div class="svc hud ${state.picked.has(s.id) ? "picked" : ""}" data-id="${s.id}" role="button" tabindex="0">
+      <div class="svc-top"><div class="ic">${s.ic}</div><div class="check">✓</div></div>
+      <h3>${s.name}</h3><p>${s.desc}</p>
+      <div class="svc-bottom"><span class="price">от ${rub(s.price * k())}</span><span class="time">⏱ ${s.time}</span></div>
+    </div>`).join("");
+}
+function toggleSvc(id){ state.picked.has(id) ? state.picked.delete(id) : state.picked.add(id); renderAll(); }
+$("services-list").addEventListener("click", e => { const c = e.target.closest(".svc"); if (c) toggleSvc(c.dataset.id); });
+$("services-list").addEventListener("keydown", e => { const c = e.target.closest(".svc"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleSvc(c.dataset.id); } });
+
+const total = () => [...state.picked].reduce((s, id) => s + SERVICES.find(x => x.id === id).price * k(), 0);
+const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c;
+
+function renderCalc(){
+  const n = state.picked.size;
+  $("calcCount").textContent = n ? `Выбрано: ${n} ${plural(n,"услуга","услуги","услуг")} · ориентировочно` : "Отметьте услуги, чтобы посчитать стоимость";
+  $("calcTotal").textContent = (n ? "от " : "") + rub(total());
+}
+$("calcBook").addEventListener("click", () => go("booking"));
+
+// Выбранные услуги в форме
+function renderPicked(){
+  $("pickedList").innerHTML = state.picked.size
+    ? [...state.picked].map(id => { const s = SERVICES.find(x => x.id === id); return `<span class="chip">${s.ic} ${s.name}<button type="button" data-del="${id}" aria-label="Убрать">✕</button></span>`; }).join("")
+    : `<span class="hint">Отметьте услуги в разделе выше или просто опишите проблему в комментарии.</span>`;
+}
+$("pickedList").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (b) toggleSvc(b.dataset.del); });
+
+// Дни
+function renderDays(){
+  const start = cityNow(); start.setHours(0,0,0,0);
+  let html = "";
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const iso = isoDate(d);
+    if (!freeSlots(iso).some(s => !s.busy)) continue;           // день без свободного времени не показываем
+    if (!state.date) state.date = iso;
+    html += `<button type="button" class="day ${state.date === iso ? "active" : ""}" data-date="${iso}">
+      <small>${i === 0 ? "Сегодня" : i === 1 ? "Завтра" : DAY_SHORT[d.getDay()]}</small><b>${d.getDate()}</b><small>${MONTHS[d.getMonth()].slice(0,3)}</small></button>`;
+  }
+  $("days").innerHTML = html;
+}
+$("days").addEventListener("click", e => { const b = e.target.closest(".day"); if (!b) return; state.date = b.dataset.date; state.time = null; renderAll(); });
+
+// Время: шаг 1 час, часть слотов «занята» для реалистичности
+function freeSlots(iso){
+  const [y, m, d] = iso.split("-").map(Number), date = new Date(y, m-1, d), h = HOURS[date.getDay()];
+  if (!h) return [];
+  const now = cityNow(), isToday = iso === isoDate(now), mine = store.get();
+  const res = [];
+  for (let t = h[0]; t < h[1] - 1; t++) {
+    const key = iso + "|" + t;
+    const fake = ((d * 7 + t * 13) % 5) === 0;                                   // псевдо-занятость
+    const past = isToday && t <= now.getHours();
+    const taken = mine.some(b => b.key === key);
+    res.push({ t, busy: fake || past || taken });
+  }
+  return res;
+}
+function renderSlots(){
+  if (!state.date) { $("slots").innerHTML = `<span class="hint">Нет свободного времени</span>`; return; }
+  $("slots").innerHTML = freeSlots(state.date).map(s =>
+    `<button type="button" class="slot ${state.time === s.t ? "active" : ""}" data-t="${s.t}" ${s.busy ? "disabled" : ""}>${fmtH(s.t)}</button>`).join("");
+}
+$("slots").addEventListener("click", e => { const b = e.target.closest(".slot"); if (!b || b.disabled) return; state.time = +b.dataset.t; renderAll(); });
+
+const dateText = iso => { const [y, m, d] = iso.split("-").map(Number); return d + " " + MONTHS[m-1] + ", " + DAY_SHORT[new Date(y, m-1, d).getDay()].toLowerCase(); };
+
+function renderSummary(){
+  $("sClass").textContent = CLASSES.find(c => c.id === state.cls).name;
+  $("sSvc").textContent = state.picked.size ? [...state.picked].map(id => SERVICES.find(x => x.id === id).name).join(", ") : "—";
+  $("sDate").textContent = state.date ? dateText(state.date) : "—";
+  $("sTime").textContent = state.time != null ? fmtH(state.time) : "—";
+  $("sTotal").textContent = (state.picked.size ? "от " : "") + rub(total());
+}
+
+// Мои записи
+function renderMine(){
+  const today = isoDate(cityNow());
+  const list = store.get().filter(b => b.date >= today);
+  $("myBox").hidden = !list.length;
+  $("myList").innerHTML = list.map(b => `<li><span><b>${dateText(b.date)}, ${fmtH(b.time)}</b><br>${b.car || "авто"}</span><button type="button" data-cancel="${b.key}">Отменить</button></li>`).join("");
+}
+$("myList").addEventListener("click", e => {
+  const b = e.target.closest("[data-cancel]"); if (!b) return;
+  if (!confirm("Отменить эту запись?")) return;
+  store.set(store.get().filter(x => x.key !== b.dataset.cancel)); renderAll();
+});
+
+function renderAll(){ renderClasses(); renderServices(); renderCalc(); renderPicked(); renderDays(); renderSlots(); renderSummary(); renderMine(); }
+
+// Маска телефона
+$("phone").addEventListener("input", e => {
+  let v = e.target.value.replace(/\D/g, "");
+  if (v.startsWith("8")) v = "7" + v.slice(1);
+  if (!v.startsWith("7")) v = "7" + v;
+  v = v.slice(0, 11);
+  let r = "+7";
+  if (v.length > 1) r += " (" + v.slice(1, 4);
+  if (v.length >= 4) r += ")";
+  if (v.length > 4) r += " " + v.slice(4, 7);
+  if (v.length > 7) r += "-" + v.slice(7, 9);
+  if (v.length > 9) r += "-" + v.slice(9, 11);
+  e.target.value = r; e.target.classList.remove("err");
+});
+$("name").addEventListener("input", e => e.target.classList.remove("err"));
+$("carYear").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); });
+
+// Отправка
+$("bookForm").addEventListener("submit", e => {
+  e.preventDefault();
+  let ok = true;
+  const name = $("name").value.trim(), phone = $("phone").value, digits = phone.replace(/\D/g, "");
+  if (!name) { $("name").classList.add("err"); ok = false; }
+  if (digits.length !== 11) { $("phone").classList.add("err"); ok = false; }
+  if (!state.date || state.time == null) { alert("Выберите дату и время"); return; }
+  if (!ok) { alert("Заполните имя и телефон"); return; }
+  if (!$("agree").checked) { alert("Нужно согласие на обработку данных"); return; }
+
+  const car = $("car").value.trim(), carYear = $("carYear").value;
+  const booking = { key: state.date + "|" + state.time, date: state.date, time: state.time, name, phone,
+    car: car + (carYear ? ", " + carYear : ""), services: [...state.picked], cls: state.cls, comment: $("comment").value.trim() };
+  store.set([...store.get(), booking]);
+
+  $("mText").textContent = name + ", ждём вас в автосервисе «КОНТУР». Мастер перезвонит для подтверждения.";
+  const rows = [["Дата", dateText(state.date)], ["Время", fmtH(state.time)], ["Авто", booking.car || "—"],
+    ["Услуги", $("sSvc").textContent], ["Ориентировочно", $("sTotal").textContent], ["Адрес", ADDRESS]];
+  $("mRows").innerHTML = rows.map(r => `<div class="sum-row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+  $("modal").classList.add("open");
+
+  state.time = null; state.picked.clear();
+  ["name","phone","car","carYear","comment"].forEach(id => $(id).value = "");
+  $("agree").checked = false;
+  renderAll();
+});
+$("mClose").addEventListener("click", () => $("modal").classList.remove("open"));
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") $("modal").classList.remove("open"); });
+
+// Прокрутка к разделам (скриптом, чтобы работало в любом окне просмотра)
+const menu = $("menu");
+function go(id){ const el = $(id); window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 72, behavior: "smooth" }); menu.classList.remove("open"); }
+document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); go(a.dataset.go); }));
+$("burger").addEventListener("click", () => menu.classList.toggle("open"));
+
+renderStatus(); renderHours(); renderAll();
+setInterval(renderStatus, 60000);
+</script>
+</body>
+</html>
